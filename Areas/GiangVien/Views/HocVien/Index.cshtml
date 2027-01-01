@@ -39,10 +39,10 @@ else { <b>@chon.Ten</b> }
 </form>
 
 <div class="ql-so-lieu so nt-so-lieu">
-<div class="ql-the"><p>Học viên còn hạn</p><b>@conHan.Count<span class="nt-tren">/@tatCa.Count</span></b><small>đã ghi danh khoá này</small></div>
-<div class="ql-the"><p>Tiến độ trung bình</p><b>@(tienDoTb is int td ? td + "%" : "—")</b><small>bài đã học / bài đã xuất bản</small></div>
-<div class="ql-the"><p>Điểm bài tập trung bình</p><b>@Diem(diemTb)<span class="nt-tren">/10</span></b><small>@coDiem.Count học viên có điểm</small></div>
-<div class="ql-the"><p>Cần chú ý</p><b>@canChu</b><small>không hoạt động 7 ngày</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#hoc-vien"/></svg><p>Học viên còn hạn</p><b>@conHan.Count<span class="nt-tren">/@tatCa.Count</span></b><small>đã ghi danh khoá này</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bieu-do"/></svg><p>Tiến độ trung bình</p><b>@(tienDoTb is int td ? td + "%" : "—")</b><small>bài đã học / bài đã xuất bản</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sao"/></svg><p>Điểm bài tập trung bình</p><b>@Diem(diemTb)<span class="nt-tren">/10</span></b><small>@coDiem.Count học viên có điểm</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#canh-bao"/></svg><p>Cần chú ý</p><b>@canChu</b><small>không hoạt động 7 ngày</small></div>
 </div>
 
 @{ var haySai = (List<SuDia.Web.Services.BaiLopHaySai>)ViewBag.BaiHaySai; }

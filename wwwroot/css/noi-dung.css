@@ -1,0 +1,41 @@
+/* Nội dung các trang sau đăng nhập: nền, khoảng cách, băng tiêu đề, thẻ số liệu. Nạp sau CSS riêng của từng trang. */
+.ql-main{max-width:1600px;padding:16px 20px 56px}
+.ql--admin .ql-main{max-width:1600px}
+.ql-main:has(>.tq-bang){padding-top:10px}
+.hv-tq>main,body .hv-main,body .kh-main{box-sizing:border-box;max-width:1600px;padding:10px 20px 56px}
+.hv-tq>main{flex:999 1 640px;min-width:0}
+body .kh-inner{max-width:none}
+.ql-top,.td-trang{position:relative;top:auto;z-index:auto;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;min-height:104px;padding:16px 28px;border:1px solid #D8D9F8;border-radius:18px;background:#ECEBFD url(../images/khung/bang-dau.webp) right 42%/cover;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ql-top{max-width:1560px;margin:10px 20px 0}
+.td-trang{margin:0 0 18px}
+.ql-top h1,.td-trang h1{margin:0!important;font-size:26px!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.25;color:#14123A}
+.td-trang .hv-mo-ta{max-width:450px;margin:6px 0 0;color:#33305E;font-size:14.5px;line-height:1.5}
+.ql-crumb,.ql-crumb a{color:#474A68}
+.ql-top .ql-nut,.td-trang .hv-nut{min-height:42px;border-radius:10px;box-shadow:0 2px 8px #1e1b4b1f}
+.ql-thong-bao{margin:14px 20px 0;border-radius:12px}
+.ql-khoi,.hv-khoi{border-radius:16px}
+.ql-khoi-dau h2{font-size:17px;color:#14123A}
+.hv-khoi h2{color:#14123A}
+.hv-nut.phu:hover{background:#F0EEFF}
+.ql-the,.hv-so>div,.ad-stat{border:1px solid #DCDDF8;border-radius:14px;background:radial-gradient(circle at 100% 0,#F0ECFF 0,#FFF 45%);box-shadow:0 2px 6px rgba(49,46,129,.06)}
+:is(.ql-so-lieu,.hv-so,.ad-stats)>:nth-child(4n+2){background:radial-gradient(circle at 100% 0,#E6F6E9 0,#FFF 45%)}
+:is(.ql-so-lieu,.hv-so,.ad-stats)>:nth-child(4n+3){background:radial-gradient(circle at 100% 0,#FFF1D9 0,#FFF 45%)}
+.ql-the p,.hv-so p{font-size:13.5px;font-weight:600;color:#25224F}
+.ql-the b,body .hv-so b{font-size:28px;font-weight:800;letter-spacing:-.03em;color:#14123A}
+.ql-the-khoa,.ad-filters{border-radius:16px}
+.ql-bang th{background:#F7F7FE}.ql-bang tr:hover td{background:#FAFAFF}
+@media(min-width:901px){
+.hv-tq>main,body .hv-main{padding-top:74px!important}
+body .kh-main{padding-top:84px}
+body .kh-main:has(.td-trang){padding-top:74px}
+}
+@media(max-width:900px){
+.ql-main,.hv-tq>main,body .hv-main,body .kh-main{padding:12px 12px 40px}
+.ql-top{margin:12px 12px 0}.ql-thong-bao{margin:12px 12px 0}
+}
+@media(max-width:650px){
+.ql-the b,body .hv-so b{font-size:22px}
+.ql-top,.td-trang{min-height:88px;padding:14px 16px;background:linear-gradient(90deg,#ECEBFD 35%,#ECEBFDB3 65%,#ECEBFD40),#ECEBFD url(../images/khung/bang-dau.webp) right 50%/cover}
+.ql-top h1,.td-trang h1{font-size:22px!important}
+.td-trang:has(.hv-mo-ta),.ql-top:has(.ql-crumb){background:linear-gradient(90deg,#ECEBFD 50%,#ECEBFDD9),#ECEBFD url(../images/khung/bang-dau.webp) right 50%/cover}
+}

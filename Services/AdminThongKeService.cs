@@ -12,6 +12,10 @@ public class AdminThongKeService(AppDbContext db)
     public static DateTime NgayVietNam(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), MuiGio).Date;
     public static DateTime DauNgayUtc(DateTime ngay) => TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(ngay.Date, DateTimeKind.Unspecified), MuiGio);
 
+    // Số đếm trên menu quản trị, cùng định nghĩa với thẻ ở trang Tổng quan
+    public async Task<(int TuLuan, int Don)> ViecChoAsync() =>
+        (await db.BaiNopGiao.CountAsync(n => n.DiemTuLuan == null), await db.DonHang.CountAsync(d => d.TrangThai == TrangThaiDon.ChoThanhToan));
+
     public Task<List<AdminKhoaRow>> KhoaAsync(string? khoa = null)
     {
         var now = DateTime.UtcNow;

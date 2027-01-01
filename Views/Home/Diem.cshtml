@@ -15,14 +15,16 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Điểm của tôi</h1>
 <p class="hv-mo-ta">Thang điểm 10. Bài có tự luận chỉ có điểm sau khi giảng viên chấm.</p>
+</div></header>
 
 <div class="hv-so">
-<div><p>Điểm bài tập TB</p><b>@D(Model.DiemBaiTapTb)<small>/10</small></b></div>
-<div><p>Điểm thi thử TB</p><b>@D(Model.DiemThiTb)<small>/10</small></b></div>
-<div><p>Bài tập đã nộp</p><b>@daNop<small>/@Model.BaiTap.Count</small></b></div>
-<div><p>Luyện tập đúng</p><b>@(Model.TiLeDungLuyenTap is int t ? t + "%" : "—")</b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sao"/></svg><p>Điểm bài tập TB</p><b>@D(Model.DiemBaiTapTb)<small>/10</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#dong-ho"/></svg><p>Điểm thi thử TB</p><b>@D(Model.DiemThiTb)<small>/10</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#nop"/></svg><p>Bài tập đã nộp</p><b>@daNop<small>/@Model.BaiTap.Count</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><p>Luyện tập đúng</p><b>@(Model.TiLeDungLuyenTap is int t ? t + "%" : "—")</b></div>
 </div>
 
 @{

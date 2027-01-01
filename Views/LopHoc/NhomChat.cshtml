@@ -9,7 +9,7 @@
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main nc-main">
 <p class="dd-crumb"><a asp-action="Index">Lớp học</a> › @Model.Lop.Ten</p>
-<div class="nc-dau">
+<div class="nc-dau td-trang">
 <div><h1>@Model.Lop.Ten</h1>
 <p class="hv-mo-ta">@Model.Lop.Khoa · @Model.Lop.SoHocVien học viên@(string.IsNullOrWhiteSpace(Model.MoTa) ? "" : " · " + Model.MoTa)</p></div>
 <span class="nc-trang-thai" data-nc-trang-thai role="status" aria-live="polite">Đang kết nối…</span>
