@@ -160,9 +160,6 @@ public class LuyenDeViewModel
     public KhoaLuyen? DangChon { get; init; }
 }
 
-/// <summary>Ô khoá dùng chung: Luyen = null là thẻ học, có Luyen là thẻ luyện đề.</summary>
-public record TheKhoaModel(KhoaHocChinh Khoa, KhoaLuyen? Luyen = null);
-
 // ======================================================= Bài học
 public record BaiHocItem(int Id, int So, string Ten, TrangThaiBai TrangThai, bool BiKhoa);
 

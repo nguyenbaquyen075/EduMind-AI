@@ -11,7 +11,9 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="(MenuTaiKhoan)ViewBag.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Tài khoản</h1>
+</div></header>
 @if (TempData["ThongBao"] is string tb) { <p class="hv-tb" role="status">@tb</p> }
 
 <section class="hv-khoi" id="thong-tin-ca-nhan">

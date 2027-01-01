@@ -9,7 +9,7 @@
 <input type="hidden" name="KhoaId" value="@Model.Khoa.Id">
 <div asp-validation-summary="All" class="ql-tong-loi"></div>
 <section class="ql-khoi ql-khoi-than">
-<div class="ql-truong"><label for="ten">Tên đề</label><input id="ten" name="Ten" value="@Model.Form.Ten" maxlength="200" required></div>
+<div class="ql-truong"><label for="ten">Tên đề</label><input id="ten" name="Ten" type="text" value="@Model.Form.Ten" maxlength="200" required></div>
 <div class="ql-truong"><label for="soPhut">Thời gian làm bài (phút)</label><input id="soPhut" name="SoPhut" type="number" min="5" max="240" value="@Model.Form.SoPhut" required></div>
 <p class="ql-phu">Nhập số câu dễ / trung bình / khó muốn lấy ở từng bài. Hệ thống bốc ngẫu nhiên từ ngân hàng câu hỏi của khoá và tạo đề nháp (đang đóng) để bạn xem lại. Độ khó của từng câu đặt ở phần soạn câu hỏi.</p>
 </section>

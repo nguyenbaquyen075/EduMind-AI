@@ -41,10 +41,10 @@
 else { <b>@Model.Ten</b> }
 </form>
 <div class="ql-so-lieu so nt-so-lieu">
-<div class="ql-the"><p>Bài học đã giao bài tập</p><b>@tabs[1].So<span class="nt-tren">/@dsBai.Count</span></b><small>@daGiao.Count bài tập đang mở</small></div>
-<div class="ql-the"><p>Tỉ lệ nộp bài</p><b>@(tiLe is int tl ? tl + "%" : "—")</b><small>@daNop/@canNop lượt cần nộp</small></div>
-<div class="ql-the"><p>Chờ chấm</p><b>@daGiao.Sum(b => b.ChoCham)</b><small>bài tự luận</small></div>
-<div class="ql-the"><p>Học viên còn hạn</p><b>@soHocVien</b></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bai"/></svg><p>Bài học đã giao bài tập</p><b>@tabs[1].So<span class="nt-tren">/@dsBai.Count</span></b><small>@daGiao.Count bài tập đang mở</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#nop"/></svg><p>Tỉ lệ nộp bài</p><b>@(tiLe is int tl ? tl + "%" : "—")</b><small>@daNop/@canNop lượt cần nộp</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#but"/></svg><p>Chờ chấm</p><b>@daGiao.Sum(b => b.ChoCham)</b><small>bài tự luận</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#hoc-vien"/></svg><p>Học viên còn hạn</p><b>@soHocVien</b></div>
 </div>
 
 <section class="ql-khoi nt">

@@ -1,0 +1,58 @@
+@model (string? Ten, string? Email, string VaiTro, string TrangChu)
+@* Giao diện Nabi Studio: bỏ _GiaoDienNabi dưới đây và khối .nb-caps, .nb-mau là về giao diện cũ *@
+<partial name="_GiaoDienNabi" />
+<header class="tk-global-head">
+<div class="tk-dau">
+<a href="@Model.TrangChu" class="tk-global-brand" aria-label="Sử Địa"><svg aria-hidden="true" viewBox="0 0 48 40" width="46" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M27 15Q24 16 22 18Q13 12 3 14V34Q13 32 22 37Q31 32 41 34V24M22 18V37"/><circle cx="36" cy="11" r="8.5" stroke="#1e1b4b" stroke-width="2"/><path d="M40 7L37.6 12.6L32 15L34.4 9.4Z" fill="#1e1b4b" stroke="none"/></svg><b>Sử<span>·</span>Địa</b></a>
+<button type="button" class="tk-thu-gon" aria-label="Thu gọn" title="Thu gọn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6l-6 6 6 6M19 6l-6 6 6 6"></path></svg></button>
+</div>
+<div class="tk-global-search-wrap" data-global-search><label class="tk-global-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><input type="search" placeholder="Tìm kiếm…" aria-label="Tìm trang và chức năng"></label><div class="tk-ket-qua-tim" role="listbox" hidden></div></div>
+@if (ViewData["NutDau"] is (string Ten, string Link, bool Chinh)[] nut)
+{
+<div class="tk-nut-dau">
+@foreach (var n in nut) { <a href="@n.Link" class="ql-nut @(n.Chinh ? null : "phu")">@n.Ten</a> }
+</div>
+}
+<div class="tk-global-tools">
+<div class="nb-caps">
+<button type="button" popovertarget="nb-mau" aria-label="Đổi màu giao diện" title="Đổi màu giao diện"><i aria-hidden="true"></i></button>
+<button type="button" id="nb-nen" aria-label="Nền tối" title="Nền tối"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg></button>
+</div>
+<a class="tk-thong-bao-nut" href="/ThongBao" aria-label="Thông báo" title="Thông báo"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span class="tb-so" data-tb-dem hidden></span></a>
+<details class="tk-tai-khoan">
+<summary class="tk-nguoi" title="@Model.Email" aria-label="Mở menu tài khoản">
+<span class="tk-avatar" aria-hidden="true">@((Model.Ten ?? "?").Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?[..1].ToUpper())</span>
+<span class="tk-ten">@Model.VaiTro</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M3 6l5 5 5-5"/></svg>
+</summary>
+<div class="tk-menu-tai-khoan">
+<p><b>@(Model.Ten ?? "Tài khoản")</b><small>@Model.Email</small></p>
+<a asp-area="" asp-controller="TaiKhoan" asp-action="HoSo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Thông tin cá nhân</a>
+<a asp-area="" asp-controller="TaiKhoan" asp-action="HoSo" asp-fragment="doi-mat-khau"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Bảo mật</a>
+<form class="tk-global-dang-xuat" method="post" asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat"><button type="submit"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M21 19V5a2 2 0 0 0-2-2h-6"></path></svg>Đăng xuất</button></form>
+</div>
+</details>
+</div>
+</header>
+<div id="nb-mau" class="nb-mau" popover>
+<b>Màu giao diện</b><p>Lưu trên trình duyệt này</p>
+<div class="nb-pal">
+@foreach (var (ma, ten, dai) in new[] { ("pink", "Hồng", "#F91F78,#E9136B"), ("sunset", "San hô", "#F43F5E,#F59E0B"), ("berry", "Hồng tím", "#D946EF,#6366F1"), ("lavender", "Oải hương", "#9333EA,#EC4899,#0EA5E9"), ("ocean", "Lam tím", "#06B6D4,#3B82F6,#8B5CF6"), ("teal", "Ngọc lục bảo", "#14B8A6,#0891B2") })
+{
+<button type="button" data-mau="@ma"><i style="background:linear-gradient(135deg,@dai)"></i>@ten</button>
+}
+</div>
+</div>
+<script>
+(() => {
+  const goc = document.documentElement.dataset, nen = document.getElementById('nb-nen'), nut = document.querySelectorAll('[data-mau]');
+  const ve = () => {
+    nut.forEach(b => b.setAttribute('aria-pressed', b.dataset.mau === goc.accent));
+    nen.setAttribute('aria-pressed', goc.theme === 'dark');
+  };
+  const luu = () => { ve(); try { localStorage.setItem('sudia.mau', JSON.stringify({ mau: goc.accent, nen: goc.theme })); } catch {} };
+  nut.forEach(b => b.addEventListener('click', () => { goc.accent = b.dataset.mau; luu(); }));
+  nen.addEventListener('click', () => { goc.theme = goc.theme === 'dark' ? 'light' : 'dark'; luu(); });
+  ve();
+})();
+</script>

@@ -1,0 +1,95 @@
+<script>
+(() => {
+  const side = document.querySelector('.hv-side, .ql-side');
+  const button = document.querySelector('.tk-thu-gon');
+  const nhom = [...side.querySelectorAll('.hv-nhom, .ql-nhom')];
+  const hocVien = side.classList.contains('hv-side');
+  const key = hocVien ? 'sudia.hv.menu' : 'sudia.ql.menu';
+  const desktop = matchMedia('(min-width:901px)');
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  state.hidden ??= !!state.compact;
+
+  function apply() {
+    side.classList.toggle('menu-an', desktop.matches && state.hidden);
+    for (const n of nhom) {
+      const dong = !!state.dong?.includes(n.textContent.trim());
+      n.setAttribute('aria-expanded', String(!dong));
+      for (let e = n.nextElementSibling; e && !nhom.includes(e); e = e.nextElementSibling) e.classList.toggle('dong', dong);
+    }
+    button.title = state.hidden ? 'Mở menu' : 'Thu gọn';
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-expanded', String(!state.hidden));
+    const active = side.querySelector('[aria-current=page]');
+    if (!desktop.matches && active) {
+      const nav = active.parentElement;
+      nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - active.offsetWidth) / 2;
+    }
+  }
+  function luu() {
+    apply();
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+  }
+  button.addEventListener('click', () => { state.hidden = !state.hidden; luu(); });
+  for (const n of nhom) n.addEventListener('click', () => {
+    const ten = n.textContent.trim(), ds = state.dong ?? [];
+    state.dong = ds.includes(ten) ? ds.filter(x => x !== ten) : [...ds, ten];
+    luu();
+  });
+  desktop.addEventListener('change', apply);
+  apply();
+
+  const host = document.querySelector('[data-global-search]');
+  const input = host.querySelector('input'), box = host.querySelector('[role=listbox]');
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('đ','d').trim();
+  const aliases = hocVien ? {
+    'khoa':'khoa hoc bai hoc noi dung hoc tap', 'luyen de':'thi thu de thi kiem tra',
+    'diem':'ket qua danh gia tien do', 'on cau sai':'on tap luyen tap cau hoi',
+    'hoi ai':'tro ly ho tro tai lieu', 'mua them goi':'nang cap goi gia thanh toan',
+    'thong tin ca nhan':'tai khoan ho so bao mat'
+  } : {
+    'khoa':'khoa hoc bai hoc noi dung hoc tap', 'bai tap':'cau hoi de thi kiem tra nop bai',
+    'lich':'lich day lich hoc thoi khoa bieu', 'hoc vien':'lop hoc ghi danh tien do',
+    'diem':'ket qua danh gia tien do', 'doanh thu':'don hang thanh toan kinh doanh',
+    'tai khoan':'ho so ca nhan bao mat phan quyen', 'tro ly':'ai tai lieu ho tro', 'goi':'gia nang cap mua thanh toan'
+  };
+  input.addEventListener('input', () => {
+    const q = norm(input.value), seen = new Set(), hits = [];
+    if (q) for (const link of document.querySelectorAll('a[href]')) {
+      if (host.contains(link)) continue;
+      const text = link.textContent.trim().replace(/\s+/g, ' '), name = norm(text);
+      if (!text || seen.has(text + link.href)) continue;
+      seen.add(text + link.href);
+      const words = name + ' ' + Object.entries(aliases).filter(([k]) => name.includes(k)).map(([,v]) => v).join(' ');
+      if (!q.split(/\s+/).every(w => words.includes(w))) continue;
+      const option = document.createElement('a');
+      option.href = link.href;
+      option.textContent = text;
+      option.setAttribute('role', 'option');
+      hits.push({option, direct: name.includes(q)});
+    }
+    hits.sort((a,b) => b.direct - a.direct);
+    box.replaceChildren(...hits.slice(0,8).map(h => h.option));
+    box.hidden = !hits.length;
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !box.hidden) {
+      e.preventDefault();
+      box.firstElementChild?.click();
+    }
+  });
+  const account = document.querySelector('details.tk-tai-khoan');
+  document.addEventListener('click', e => {
+    if (!host.contains(e.target)) box.hidden = true;
+    if (!account.contains(e.target)) account.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    box.hidden = true;
+    if (account.open) {
+      account.open = false;
+      account.querySelector('summary').focus();
+    }
+  });
+})();
+</script>

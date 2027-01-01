@@ -16,19 +16,17 @@
 
 <main class="kh-main">
 <div class="kh-inner">
+<header class="td-trang"><div>
 <h1 class="kh-title kh-title-page">Khoá của tôi</h1>
+</div></header>
 
-<div class="ck-grid">
+<div class="kb-luoi">
 @foreach (var k in Model.Khoa)
 {
-<partial name="_TheKhoa" model="new TheKhoaModel(k)" />
+<partial name="_TheKhoa" model="k" />
 }
 </div>
 </div>
 </main>
 
 </div>
-
-@section Scripts {
-<script src="~/js/the-khoa.js" asp-append-version="true"></script>
-}

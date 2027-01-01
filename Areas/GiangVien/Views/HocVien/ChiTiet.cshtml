@@ -14,10 +14,10 @@
 }
 @section Actions { <a href="/GiangVien/HocVien?khoa=@khoa.Id" class="ql-nut phu">← Lớp học</a> }
 <div class="ql-so-lieu so nt-so-lieu">
-<div class="ql-the"><p>Tiến độ học</p><b>@tt.PhanTramHoc%</b><small>@tt.DaHoc/@tt.TongBai bài đã học</small></div>
-<div class="ql-the"><p>Điểm bài tập TB</p><b>@Diem(tt.DiemBaiTap)<span class="nt-tren">/10</span></b><small>đã nộp @tt.DaNop/@tt.BaiTapGiao bài</small></div>
-<div class="ql-the"><p>Điểm thi thử TB</p><b>@Diem(tt.DiemThi)<span class="nt-tren">/10</span></b></div>
-<div class="ql-the"><p>Luyện tập đúng</p><b>@(tt.TiLeDung is int tl ? tl + "%" : "—")</b><small>Hạn học: @(tt.HanDen is DateTime h ? h.ToLocalTime().ToString("dd/MM/yyyy") : "không giới hạn")</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sach"/></svg><p>Tiến độ học</p><b>@tt.PhanTramHoc%</b><small>@tt.DaHoc/@tt.TongBai bài đã học</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sao"/></svg><p>Điểm bài tập TB</p><b>@Diem(tt.DiemBaiTap)<span class="nt-tren">/10</span></b><small>đã nộp @tt.DaNop/@tt.BaiTapGiao bài</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#dong-ho"/></svg><p>Điểm thi thử TB</p><b>@Diem(tt.DiemThi)<span class="nt-tren">/10</span></b></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><p>Luyện tập đúng</p><b>@(tt.TiLeDung is int tl ? tl + "%" : "—")</b><small>Hạn học: @(tt.HanDen is DateTime h ? h.ToLocalTime().ToString("dd/MM/yyyy") : "không giới hạn")</small></div>
 </div>
 
 <section class="ql-khoi">

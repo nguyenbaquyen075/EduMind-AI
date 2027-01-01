@@ -10,8 +10,10 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Ôn câu sai</h1>
 <p class="hv-mo-ta">Những câu bạn trả lời sai ở lần làm gần nhất. Lần sau làm đúng thì câu sẽ không còn ở đây.</p>
+</div></header>
 @if (Model.DsKhoa.Count > 1)
 {
 <nav class="hv-loc" aria-label="Lọc theo khoá">

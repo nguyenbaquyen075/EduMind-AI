@@ -3,24 +3,68 @@
     ViewData["Title"] = "Tổng quan – Quản trị";
     ViewData["TieuDe"] = "Tổng quan hệ thống";
     ViewData["Muc"] = "TongQuan";
+    ViewData["NutDau"] = new (string Ten, string Link, bool Chinh)[] { ("Doanh thu", "/Admin/DoanhThu", false), ("+ Tạo khoá học", "/Admin/KhoaHoc/Tao", true) };
+    var homNay = SuDia.Web.Services.AdminThongKeService.HomNay;
+    var thu = homNay.ToString("dddd", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"));
+    // Biểu tượng theo thứ tự thẻ số liệu; null là vòng phần trăm
+    string?[] tranh = ["vi", "hoc-vien", "mu", null, "nop", "but", "dong-ho", "bien-lai"];
+    // Trục đồ thị: trần là bội của 4 để bốn vạch lưới đều là số nguyên
+    var tran = Math.Max(4, (Model.Ngay.Max(n => Math.Max(n.LuyenTap, n.BaiNop)) + 3) / 4 * 4);
+    double X(int i) => 75 + i * 520.0 / Math.Max(1, Model.Ngay.Count - 1);
+    double Y(int v) => 188 - v * 172.0 / tran;
+    string So(double d) => d.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+    (string Lop, Func<AdminNgay, int> Lay)[] chuoi = [("bt", n => n.BaiNop), ("lt", n => n.LuyenTap)];
 }
-@section Actions {
-<a href="/Admin/DoanhThu" class="ql-nut phu">Doanh thu</a>
-<a href="/Admin/KhoaHoc/Tao" class="ql-nut">+ Tạo khoá học</a>
-}
-<div class="ad-stats">
-@foreach (var s in Model.SoLieu)
+@section Head { <link rel="stylesheet" href="~/css/bang-tong-quan.css" asp-append-version="true"> }
+<header class="tq-bang">
+<h1>@ViewData["TieuDe"]</h1>
+<p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M7 14h1M12 14h1M17 14h0M7 17h1M12 17h1"/></svg><time datetime="@homNay.ToString("yyyy-MM-dd")">@(char.ToUpper(thu[0]) + thu[1..]), @homNay.ToString("dd/MM/yyyy")</time></p>
+</header>
+<div class="tq-so">
+@for (var i = 0; i < Model.SoLieu.Count; i++)
 {
-<article class="ad-stat"><p>@s.Nhan</p><strong class="so">@s.GiaTri</strong><small>@s.Phu</small></article>
+    var s = Model.SoLieu[i];
+    var anh = i < tranh.Length ? tranh[i] : null;
+<article class="@(s.Nhan == "Tự luận chờ chấm" ? "cam" : s.Nhan == "Đơn chờ thanh toán" ? "tim" : null)">
+<h2>@s.Nhan</h2><strong class="so">@s.GiaTri</strong><small>@s.Phu</small>
+@if (anh is not null) { <svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#@(anh)"/></svg> }
+else if (int.TryParse(s.GiaTri.TrimEnd('%'), out var pt)) { <svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><span class="tq-vong" style="--pt:@Math.Clamp(pt, 0, 100)" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span> }
+</article>
 }
 </div>
 <div class="ad-grid">
-<section class="ql-khoi"><div class="ql-khoi-dau"><div><h2>Hoạt động học tập</h2><p>7 ngày gần nhất · theo giờ Việt Nam</p></div><span class="ql-chip nhan">@Model.TongHoatDong bài nộp</span></div><div class="ql-khoi-than"><partial name="_BieuDoAdmin" model="Model.Ngay" /><p class="ad-caption">@Model.TaiKhoanMoi tài khoản mới được tạo trong thời gian này.</p></div></section>
-<section class="ql-khoi"><div class="ql-khoi-dau"><h2>Cần xử lý</h2><span class="ql-chip">@Model.Viec.Count nhóm việc</span></div>
+<section class="ql-khoi"><div class="ql-khoi-dau"><div class="tq-tieu-de"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bieu-do"/></svg><div><h2>Hoạt động học tập</h2><p>7 ngày gần nhất · theo giờ Việt Nam</p></div></div><span class="ql-chip nhan">@Model.TongHoatDong bài nộp</span></div>
+<div class="ql-khoi-than">
+<div class="tq-do-thi">
+<svg viewBox="0 0 640 220" role="img" aria-label="Số bài nộp 7 ngày: @string.Join("; ", Model.Ngay.Select(n => $"{n.Ngay:dd/MM} luyện tập {n.LuyenTap}, bài tập {n.BaiNop}"))">
+@for (var v = 0; v <= 4; v++)
+{
+    var y = Y(tran * v / 4);
+<g><line x1="34" x2="636" y1="@So(y)" y2="@So(y)" class="@(v == 0 ? "truc" : "luoi")"/><text x="22" y="@So(y + 4)" text-anchor="end">@(tran * v / 4)</text></g>
+}
+@for (var i = 0; i < Model.Ngay.Count; i++) { <g><text x="@So(X(i))" y="212" text-anchor="middle">@Model.Ngay[i].Ngay.ToString("dd/MM")</text></g> }
+@foreach (var (lop, lay) in chuoi)
+{
+<polyline class="@lop" points="@string.Join(" ", Model.Ngay.Select((n, i) => $"{So(X(i))},{So(Y(lay(n)))}"))"/>
+    @for (var i = 0; i < Model.Ngay.Count; i++) { <circle class="@lop" cx="@So(X(i))" cy="@So(Y(lay(Model.Ngay[i])))" r="4.5"><title>@Model.Ngay[i].Ngay.ToString("dd/MM"): @lay(Model.Ngay[i])</title></circle> }
+}
+</svg>
+@if (Model.TongHoatDong == 0) { <div class="tq-rong"><img src="~/images/khung/sach-mo.webp" alt="" width="280" height="150"><b>Chưa có bài nộp mới</b></div> }
+</div>
+<p class="ad-chart-legend"><span><i></i>Luyện tập / đề thi</span><span><i class="assignment"></i>Bài tập theo buổi</span></p>
+<p class="ad-caption">@Model.TaiKhoanMoi tài khoản mới được tạo trong thời gian này.</p></div></section>
+<section class="ql-khoi"><div class="ql-khoi-dau"><div class="tq-tieu-de"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bai"/></svg><h2>Cần xử lý</h2></div><span class="ql-chip">@Model.Viec.Count nhóm việc</span></div>
 @if (Model.Viec.Count == 0) { <div class="ad-empty"><b>Đã xử lý hết công việc</b><p>Chưa có cảnh báo cần chú ý.</p></div> }
 else {
 <div class="ad-tasks">
-@foreach (var v in Model.Viec) { <a href="@v.Link" class="ad-task"><span class="ad-dot @(v.CanChuY ? "warn" : "")"></span><span><b>@v.Ten</b><small>@v.ChiTiet</small></span><span aria-hidden="true">→</span></a> }
+@foreach (var v in Model.Viec)
+{
+    var (mau, icon) = v.Link.StartsWith("/Admin/DoanhThu") ? ("tim", "vi")
+        : v.Link.StartsWith("/Admin/BaiTap") ? ("vang", "but")
+        : v.Link.StartsWith("/Admin/GhiDanh") ? (v.Link.EndsWith("het-han") ? "do" : "vang", "lich")
+        : (v.CanChuY ? "vang" : "tim", "bai");
+<a href="@v.Link" class="ad-task"><span class="tq-o @mau"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#@(icon)"/></svg></span><span><b>@v.Ten</b><small>@v.ChiTiet</small></span><span aria-hidden="true">→</span></a>
+}
 </div>
 }
 </section>
