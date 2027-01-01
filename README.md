@@ -9,7 +9,6 @@ Quản lý khoá học · Soạn bài bằng AI · Giao bài & chấm điểm ·
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC-5C2D91)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-EF_Core_8-4169E1?logo=postgresql&logoColor=white)
-![Claude](https://img.shields.io/badge/Claude-RAG_Q%26A-D97757)
 ![Gemini](https://img.shields.io/badge/Gemini-Soạn_bài-4285F4)
 
 </div>
@@ -49,7 +48,7 @@ Hai chức năng AI hoạt động độc lập:
 | Chức năng | Nhà cung cấp | Mục đích |
 | --- | --- | --- |
 | Soạn bài | Google Gemini | Chia văn bản thành các mục, phần của bài học để giảng viên rà soát |
-| Hỏi đáp | Anthropic Claude + RAG | Trả lời câu hỏi của học viên **dựa trên tài liệu khoá**, kèm nguồn |
+| Hỏi đáp | AI + RAG | Trả lời câu hỏi của học viên **dựa trên tài liệu khoá**, kèm nguồn |
 
 > Dự án gọi AI qua API, **không** huấn luyện mô hình riêng. Khi chưa có khoá API, trợ lý chạy ở chế độ xem thử.
 
@@ -164,7 +163,7 @@ Bài tập đã có bài nộp, hoặc đề đã có lượt làm, sẽ **bị 
 | Xác thực & phân quyền | ASP.NET Core Identity, cookie, phân quyền theo vai trò, khoá tài khoản sau 5 lần sai |
 | Cơ sở dữ liệu | PostgreSQL 14+, Entity Framework Core 8, Npgsql, migrations |
 | AI soạn bài | Google Gemini API (`HttpClient`) |
-| AI hỏi đáp | Anthropic SDK (Claude) + BM25 tự cài đặt |
+| AI hỏi đáp | RAG + BM25 tự cài đặt |
 | Nhập tài liệu | `ZipArchive` + XML parser (`.docx`, `.pptx`) |
 | Thanh toán | PayOS (tạo đơn, webhook) |
 | Bộ nhớ đệm | `IMemoryCache` cho bản xem thử theo tài khoản |
@@ -214,7 +213,7 @@ SuDia.Web/
 ├── Models/                    # ViewModel, biểu mẫu, mô hình câu hỏi
 ├── Services/
 │   ├── TroLy/                 # Kho tài liệu (BM25), prompt, kiểm tra câu trả lời
-│   ├── RagAiService.cs        # Trợ lý Claude
+│   ├── RagAiService.cs        # Trợ lý AI
 │   ├── GeminiSoanNoiDungAiService.cs
 │   ├── DocTaiLieuOffice.cs    # Đọc .docx/.pptx
 │   ├── ChiaDeMucVanBan.cs     # Chia mục ngoại tuyến
@@ -316,10 +315,10 @@ zsh scripts/cau-hinh-payos.zsh   # PayOS
 | Dịch vụ | Biến môi trường | Mục cấu hình |
 | --- | --- | --- |
 | Gemini (soạn bài) | `GEMINI_API_KEY` | `GeminiSoanBai` |
-| Claude (hỏi đáp) | `ANTHROPIC_API_KEY` | `TroLy` |
+| AI hỏi đáp | `ANTHROPIC_API_KEY` | `TroLy` |
 | PayOS | `PayOS__ClientId`… | `PayOS` |
 
-Gemini và Claude cấu hình **riêng**. Khoá API có hạn mức và chi phí theo tài khoản nhà cung cấp.
+AI soạn bài và AI hỏi đáp cấu hình **riêng**. Khoá API có hạn mức và chi phí theo tài khoản nhà cung cấp.
 
 **Các mục trong `appsettings.json`:**
 

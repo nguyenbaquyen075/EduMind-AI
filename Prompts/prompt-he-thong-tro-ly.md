@@ -2,7 +2,7 @@
 
 File này dùng cho trợ lý AI của web Sử·Địa. Có hai cách dùng:
 
-- **Dùng thử ngay trong một chat AI** (ChatGPT Projects, Claude Projects, Gemini Gems, NotebookLM…): dán **Phần 1** vào ô *Instructions / Hướng dẫn*, rồi tải tài liệu khoá học lên làm *Knowledge / Nguồn*.
+- **Dùng thử ngay trong một chat AI** (ChatGPT Projects, Gemini Gems, NotebookLM…): dán **Phần 1** vào ô *Instructions / Hướng dẫn*, rồi tải tài liệu khoá học lên làm *Knowledge / Nguồn*.
 - **Dùng trong web (RAG)**: Phần 1 là *system prompt*; mỗi lần hỏi, server ghép tài liệu tìm được và câu hỏi theo mẫu ở **Phần 2** rồi gửi cho model.
 
 Lưu ý quan trọng: không cần "train" (fine-tune) model. Độ chính xác đến từ tài liệu sạch + prompt chặt + kiểm tra bằng code (Phần 4, 5).

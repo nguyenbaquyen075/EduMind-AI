@@ -23,7 +23,7 @@ Hệ quả:
 - Bài tự luận là chữ học sinh tự viết, có thể chứa thông tin cá nhân dù hệ thống không gửi tên.
 
 Hướng xử lý:
-1. Chuyển sang nhà cung cấp cho phép phục vụ người dưới 18 tuổi. Dự án đã có đường Claude cho chatbot, nhưng **em chưa kiểm điều khoản của Anthropic**, và `AiHocTapService` (chấm, soạn câu) hiện chỉ gọi được Gemini nên phải sửa.
+1. Chuyển sang nhà cung cấp cho phép phục vụ người dưới 18 tuổi. Dự án đã có nhà cung cấp thứ hai cho chatbot, nhưng **em chưa kiểm điều khoản của bên đó**, và `AiHocTapService` (chấm, soạn câu) hiện chỉ gọi được Gemini nên phải sửa.
 2. Chỉ dùng cho demo/đồ án với dữ liệu giả, không đưa học sinh thật vào.
 3. Chạy model nội bộ bằng Ollama (xem mục 4.1).
 

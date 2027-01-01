@@ -177,7 +177,7 @@ Chạy bên trong giao dịch của `XacNhanDaThanhToanAsync`, nhận đơn + s�
 | R4 | Cùng tài khoản có **≥ 3 đơn** `DaThanhToan` trong 1 giờ | `TuDongDuyet` + gắn cờ |
 | R5 | Không có số điện thoại hoặc `DongYNhanTin = false` | `TuDongDuyet`, **không** ghi `ThongBao` (`BoQua`) |
 
-Mọi quyết định đều ghi `NhatKyDuyet` kèm lý do. Giai đoạn 2 (không làm đợt này): cho phép gọi Claude chỉ để viết đoạn giải thích cho admin khi có cờ `CanXemXet`.
+Mọi quyết định đều ghi `NhatKyDuyet` kèm lý do. Giai đoạn 2 (không làm đợt này): cho phép gọi AI chỉ để viết đoạn giải thích cho admin khi có cờ `CanXemXet`.
 
 ## 6. Nội dung SMS
 

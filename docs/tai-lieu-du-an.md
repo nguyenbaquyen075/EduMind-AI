@@ -46,7 +46,7 @@ Hệ thống vẫn giữ luồng luyện trắc nghiệm và dữ liệu đề c
 
 Trang **Hỏi AI** cho phép chọn môn, gửi câu hỏi, xem nguồn trả lời và bắt đầu hội thoại mới. Máy chủ chỉ sử dụng tối đa ba lượt trao đổi gần nhất do trình duyệt gửi. Lịch sử chat chưa lưu bền trong database.
 
-Trợ lý có chế độ xem thử khi chưa cấu hình khoá Anthropic. Chế độ xem thử không tương đương một kết nối AI thật.
+Trợ lý có chế độ xem thử khi chưa cấu hình khoá AI. Chế độ xem thử không tương đương một kết nối AI thật.
 
 ## 4. Chức năng giảng viên
 
@@ -152,7 +152,7 @@ Giảng viên quản lý các buổi học theo bài với thời gian và đư�
 | Tài khoản | ASP.NET Core Identity, cookie đăng nhập, phân quyền theo vai trò |
 | Cơ sở dữ liệu | PostgreSQL, Entity Framework Core 8, Npgsql |
 | Soạn nội dung AI | Gemini API qua `HttpClient` |
-| Hỏi đáp AI | Anthropic SDK và luồng tìm tài liệu trước khi trả lời |
+| Hỏi đáp AI | Luồng tìm tài liệu trước khi trả lời |
 | Nhập Office | `ZipArchive`, XML parser, không thực thi macro |
 | Bản xem thử | `IMemoryCache`, riêng theo tài khoản |
 | Kiểm thử nghiệp vụ | Script Python, HTTP local và PostgreSQL; JavaScript kiểm tra cú pháp bằng Node.js |
@@ -199,15 +199,15 @@ Luồng web thông thường: **Trình duyệt → Controller → Service/DbCont
 - Không tự chuyển sang nhà cung cấp trả phí khác.
 - Có khoá cấu hình không có nghĩa mọi yêu cầu AI sẽ thành công; còn phụ thuộc model khả dụng, quyền dự án, mạng và hạn mức nhà cung cấp.
 
-### 8.2. Claude hỏi đáp theo tài liệu
+### 8.2. AI hỏi đáp theo tài liệu
 
-Luồng chính: **Câu hỏi → Xử lý câu hỏi nối tiếp → Tìm đoạn liên quan → Gọi Claude → Kiểm tra câu trả lời → Trả lời kèm nguồn**.
+Luồng chính: **Câu hỏi → Xử lý câu hỏi nối tiếp → Tìm đoạn liên quan → Gọi AI → Kiểm tra câu trả lời → Trả lời kèm nguồn**.
 
 Nguồn hiện lấy từ file Markdown trong `TaiLieu/`, tách theo các mục. Bộ tìm kiếm dùng BM25 trên từ đã bỏ dấu; chưa sử dụng pgvector. Cấu hình ở mục `TroLy`, khoá qua `ANTHROPIC_API_KEY`.
 
 Nội dung bài vừa soạn trong PostgreSQL chưa tự đồng bộ thành nguồn tài liệu cho trợ lý. Không nên mặc định rằng tải Word/PowerPoint lên là chatbot đã học được nội dung đó.
 
-Phần nhập Office và chia đề mục ngoại tuyến không gọi AI. Khi sử dụng Gemini/Claude, hạn mức và chi phí phụ thuộc tài khoản API; ứng dụng không cung cấp cam kết miễn phí không giới hạn. Khoá API không được ghi trong tài liệu hoặc commit vào Git.
+Phần nhập Office và chia đề mục ngoại tuyến không gọi AI. Khi sử dụng AI, hạn mức và chi phí phụ thuộc tài khoản API; ứng dụng không cung cấp cam kết miễn phí không giới hạn. Khoá API không được ghi trong tài liệu hoặc commit vào Git.
 
 ## 9. Cài đặt và chạy trên máy
 
@@ -263,7 +263,7 @@ Tham số xác nhận là bắt buộc để tránh xoá nhầm dữ liệu. Kh�
 zsh scripts/cau-hinh-ai.zsh
 ```
 
-Script hỏi khoá bằng ô nhập ẩn và lưu vào .NET user-secrets cho Development. Khởi động lại web sau khi cấu hình. Trợ lý Claude dùng user-secrets hoặc biến môi trường `ANTHROPIC_API_KEY` riêng; cấu hình Gemini không tự cấu hình Claude.
+Script hỏi khoá bằng ô nhập ẩn và lưu vào .NET user-secrets cho Development. Khởi động lại web sau khi cấu hình. Trợ lý hỏi đáp dùng user-secrets hoặc biến môi trường `ANTHROPIC_API_KEY` riêng; cấu hình Gemini không tự cấu hình trợ lý này.
 
 Ở môi trường triển khai, cấp chuỗi kết nối và khoá API bằng cơ chế cấu hình của máy chủ. User-secrets trên máy phát triển không được tự đưa lên máy chủ qua Git.
 

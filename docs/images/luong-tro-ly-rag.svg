@@ -35,7 +35,7 @@
 <g>
 <rect x="84.0" y="227.0" width="237.5" height="64.0" rx="14" fill="#F472B6" opacity="0" filter="url(#g)"><animate attributeName="opacity" dur="12.1s" repeatCount="indefinite" keyTimes="0;0.3554;0.3719;0.5207;1" values="0;0;1;0;0"/></rect>
 <rect x="87.0" y="230.0" width="231.5" height="58" rx="11" fill="#1E293B" stroke="#F472B6" stroke-width="2"/>
-<text x="202.7" y="254" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="600">Gọi Claude</text>
+<text x="202.7" y="254" text-anchor="middle" fill="#F8FAFC" font-size="14" font-weight="600">Gọi AI</text>
 <text x="202.7" y="273" text-anchor="middle" fill="#94A3B8" font-size="12">prompt hệ thống + đoạn tìm được</text>
 </g>
 <g>
