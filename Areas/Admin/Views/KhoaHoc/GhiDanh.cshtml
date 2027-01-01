@@ -7,7 +7,7 @@
     int tong = ViewBag.TongBai;
 }
 <section class="ql-khoi">
-<div class="ql-khoi-dau"><h2>Ghi danh học viên</h2><p>Học viên phải có tài khoản trước (tự đăng ký hoặc tạo ở mục Người dùng).</p></div>
+<div class="ql-khoi-dau"><h2>Ghi danh học viên</h2><p>Học viên phải có tài khoản trước.</p></div>
 <form method="post" asp-action="ThemGhiDanh" class="ql-khoi-than ql-hang-nut" style="align-items: end">
 <input type="hidden" name="id" value="@khoa.Id">
 <div class="ql-truong" style="margin: 0; flex: 1 1 280px"><label for="email">Email học viên</label><input id="email" type="email" name="email" required></div>

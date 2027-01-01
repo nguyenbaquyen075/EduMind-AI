@@ -44,7 +44,7 @@ else
 
 @{ var dtb = (List<SuDia.Web.Services.DiemTheoBai>)ViewBag.DiemTheoBai; var yeu = SuDia.Web.Services.PhanTichDiemYeuService.Yeu(dtb).ToList(); var manh = SuDia.Web.Services.PhanTichDiemYeuService.Manh(dtb).ToList(); }
 <section class="ql-khoi">
-<div class="ql-khoi-dau"><h2>Điểm mạnh và điểm yếu</h2><p>Theo tỉ lệ làm đúng từng bài (120 ngày gần đây, cần từ @SuDia.Web.Services.PhanTichDiemYeuService.SoCauToiThieu câu mỗi bài).</p></div>
+<div class="ql-khoi-dau"><h2>Điểm mạnh và điểm yếu</h2><p>120 ngày gần đây</p></div>
 @if (dtb.Count == 0)
 {
 <p class="ql-trong">Học viên chưa làm câu luyện tập nào nên chưa phân tích được.</p>

@@ -47,7 +47,7 @@ public class AdminThongKeService(AppDbContext db)
         {
             Tu = tu, Den = den, KhoaId = khoa, DsKhoa = await db.Khoa.AsNoTracking().OrderBy(k => k.ThuTu).ToListAsync(),
             Khoa = await KhoaAsync(khoa), Ngay = ngay, SoBaiTuLuanChoCham = nop.Count(b => b.DiemTuLuan == null),
-            SoLieu = [new("Học viên hoạt động", luyen.Select(b => b.NguoiDungId).Concat(nop.Select(b => b.NguoiDungId)).Distinct().Count().ToString(), "Có nộp bài trong thời gian chọn"),
+            SoLieu = [new("Học viên hoạt động", luyen.Select(b => b.NguoiDungId).Concat(nop.Select(b => b.NguoiDungId)).Distinct().Count().ToString()),
                 new("Lượt luyện tập", luyen.Count.ToString(), "Bài luyện tập và đề thi thử"),
                 new("Bài tập đã nộp", nop.Count.ToString(), $"{nop.Count(b => b.DiemTuLuan == null)} chờ chấm tự luận"),
                 new("Tỉ lệ câu đúng", soCau == 0 ? "—" : $"{Math.Round(soDung * 100d / soCau)}%", $"{soDung:N0}/{soCau:N0} câu luyện tập")],

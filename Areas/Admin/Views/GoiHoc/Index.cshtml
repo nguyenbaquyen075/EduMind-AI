@@ -6,7 +6,6 @@
     var tenKhoa = (Dictionary<string, string>)ViewBag.TenKhoa;
 }
 @section Actions { <a href="/Admin/GoiHoc/Tao" class="ql-nut">+ Tạo gói</a> }
-<p class="ad-filter-note">Giá và quyền lợi hiển thị ở mục Gói học trang chủ. Đơn hàng và doanh thu xem ở <a href="/Admin/DoanhThu">Doanh thu & đơn hàng</a>.</p>
 @if (ViewBag.DaCauHinh is not true)
 {
 <p class="ql-thong-bao loi" style="margin:0 0 16px">Chưa cấu hình khoá PayOS: học viên chưa thanh toán được. Chạy <code>zsh scripts/cau-hinh-payos.zsh</code> trên máy chủ rồi khởi động lại web.</p>
