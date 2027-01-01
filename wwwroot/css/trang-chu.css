@@ -2187,6 +2187,26 @@ select.tc-lg:hover {
   }
 }
 
+/* Điện thoại: ảnh ở trên, chữ ở dưới, không đè lên nhau */
+@media (max-width: 760px) {
+  .tc-page .tc-wrap { padding-inline: 20px; }
+  .tc-head, .tc-head.is-scrolled { padding: 8px 0; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(139, 92, 246, 0.10); }
+  .tc-head-row, .tc-head-tools { gap: 8px; }
+  .tc-brand-mark svg { width: 32px; height: 36px; }
+  .tc-brand-text strong { font-size: 19px; }
+  .tc-login-btn { min-height: 44px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+  .tc-burger { flex: none; width: 44px; height: 44px; }
+  .tc-hero { flex-direction: column; aspect-ratio: auto; min-height: 0; padding: 60px 0 28px; }
+  .tc-hero-bg-wrap { position: relative; inset: auto; flex: none; width: 100%; height: 62vw; }
+  .tc-hero-bg { object-position: 84% center; }
+  .tc-hero-canvas, .tc-hero-fade { display: none; }
+  .tc-page .tc-hero-content { padding-top: 32px; }
+  .tc-hero-cta { gap: 10px; margin-bottom: 24px; }
+  .tc-hero-cta > * { flex: 1 1 100%; justify-content: center; }
+  .tc-stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: none; }
+  .tc-stat-card { flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; text-align: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .tc-shimmer,

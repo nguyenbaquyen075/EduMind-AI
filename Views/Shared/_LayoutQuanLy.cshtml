@@ -36,6 +36,10 @@
             ("Theo dõi", "Lop", "Lớp học & nhóm chat", "/GiangVien/Lop", "lop"),
             ("Theo dõi", "HocVien", "Học viên & điểm", "/GiangVien/HocVien", "hoc-vien"),
         };
+    // Bốn mục hay dùng nhất cho thanh tab điện thoại
+    (string Ma, string Ten)[] nhanh = khu == "Admin"
+        ? [("TongQuan", "Tổng quan"), ("KhoaHoc", "Khoá học"), ("HocVien", "Học viên"), ("DoanhThu", "Doanh thu")]
+        : [("TongQuan", "Bàn làm việc"), ("NoiDung", "Khoá học"), ("CauHoi", "Bài tập"), ("HocVien", "Học viên")];
     string? nhomTruoc = null;
     var cho = khu == "Admin" && laAdmin ? await ThongKe.ViecChoAsync() : default;
     int Dem(string ma) => khu != "Admin" ? 0 : ma == "BaiTap" ? cho.TuLuan : ma == "DoanhThu" ? cho.Don : 0;
@@ -50,7 +54,7 @@
 }
 <div class="ql ql--@(khu == "Admin" ? "admin" : "gv")">
 <partial name="_ThanhTaiKhoan" model='@( (nd?.HoTen, nd?.Email, khu == "Admin" ? "Quản trị" : "Giảng viên", khu == "Admin" ? "/Admin" : "/GiangVien") )' />
-<aside class="ql-side" aria-label="Menu @(khu == "Admin" ? "quản trị" : "giảng viên")">
+<aside id="menu-chinh" class="ql-side" aria-label="Menu @(khu == "Admin" ? "quản trị" : "giảng viên")">
 <nav>
 @foreach (var m in menu)
 {
@@ -74,6 +78,7 @@
 <a href="@(khu == "Admin" ? "/GiangVien" : "/Admin")" class="ql-chuyen">@(khu == "Admin" ? "Sang trang giảng viên" : "Sang trang quản trị")<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></a>
 }
 </aside>
+<partial name="_ThanhDay" model="@(nhanh.Select(n => { var m = menu.First(x => x.Ma == n.Ma); return (n.Ten, m.Link!, m.Icon, m.Ma == muc, Dem(m.Ma)); }).ToArray())" />
 <partial name="_DieuKhienMenu" />
 
 <div class="ql-than">
@@ -110,6 +115,12 @@
 <script>
 // Nút xoá: hỏi lại trước khi gửi
 document.querySelectorAll('form[data-hoi]').forEach((f) => f.addEventListener('submit', (e) => { if (!confirm(f.dataset.hoi)) e.preventDefault(); }));
+// Điện thoại: bảng xếp thành thẻ, mỗi ô mang tên cột của nó
+document.querySelectorAll('.ql-bang:has(thead)').forEach((b) => {
+    const cot = [...b.tHead.rows[0].cells].map((c) => c.textContent.trim());
+    for (const r of [...b.tBodies].flatMap((t) => [...t.rows])) if (r.cells.length === cot.length) [...r.cells].forEach((c, i) => { c.dataset.cot = cot[i]; });
+    b.classList.add('xep-the');
+});
 // Menu ⋮: bấm ra ngoài hoặc Esc thì đóng
 document.addEventListener('click', (e) => document.querySelectorAll('details.ql-ba-cham[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
 document.addEventListener('keydown', (e) => {
