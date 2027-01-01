@@ -18,7 +18,7 @@
 </form>
 
 <section class="ql-khoi">
-<div class="ql-khoi-dau"><h2>Thêm tài liệu vào kho</h2><p>Word (.docx), PowerPoint (.pptx), PDF, .txt, .md — tối đa 20 MB mỗi tệp, 10 tệp mỗi lần. Học viên của khoá tìm và mở được; trợ lý AI dùng để trả lời.</p></div>
+<div class="ql-khoi-dau"><h2>Thêm tài liệu vào kho</h2><p>Word, PowerPoint, PDF, .txt, .md. Tối đa 20 MB mỗi tệp, 10 tệp mỗi lần.</p></div>
 <form method="post" asp-action="Tai" enctype="multipart/form-data" class="ql-khoi-than ql-hang-nut" style="align-items:flex-end">
 <input type="hidden" name="khoaId" value="@Model.KhoaId">
 <div class="ql-truong" style="flex:1 1 280px;margin:0"><label for="tep">Tệp</label><input id="tep" type="file" name="tep" multiple required accept="@SuDia.Web.Services.TaiLieuKhoaService.ChapNhan"></div>
@@ -29,7 +29,7 @@
 </section>
 
 <section class="ql-khoi">
-<div class="ql-khoi-dau"><h2>Tài liệu trong kho (@Model.TaiLieu.Count)</h2><p>Tắt "Học viên thấy" để giữ tài liệu nội bộ: học viên không tìm thấy và AI không đọc.</p></div>
+<div class="ql-khoi-dau"><h2>Tài liệu trong kho (@Model.TaiLieu.Count)</h2><p>Tắt "Học viên thấy" thì AI cũng không đọc.</p></div>
 @if (Model.TaiLieu.Count == 0)
 {
 <p class="ql-trong">Chưa có tài liệu nào@(string.IsNullOrWhiteSpace(Model.TuKhoa) ? "" : " khớp từ khoá"). Khi bạn nhập Word/PowerPoint lúc soạn bài, tệp gốc cũng được lưu vào đây.</p>

@@ -38,6 +38,10 @@ public class TinThongBaoController(AppDbContext db, TinThongBaoService svc, IKho
         return Url.IsLocalUrl(t.Link) ? LocalRedirect(t.Link) : RedirectToAction(nameof(Index));
     }
 
+    // Tải lại trang, hoặc đăng nhập lại khi phiên đã hết, sẽ vào đây bằng GET
+    [HttpGet("Mo/{id:long}")]
+    public IActionResult MoLai() => RedirectToAction(nameof(Index));
+
     [HttpPost("DocHet"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DocHet(CancellationToken ct)
     {

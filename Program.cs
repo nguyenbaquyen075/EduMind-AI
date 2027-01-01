@@ -156,6 +156,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+// Mở trang không còn (link cũ trong thông báo...) thì hiện trang báo thay vì trang trắng; lời gọi ngầm giữ nguyên
+app.UseWhen(c => HttpMethods.IsGet(c.Request.Method) && c.Request.Headers.Accept.ToString().Contains("text/html"),
+    b => b.UseStatusCodePagesWithReExecute("/Home/Error", "?ma={0}"));
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();

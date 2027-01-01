@@ -172,5 +172,5 @@ public class HomeController : Controller
         return View(daNop);
     }
 
-    public IActionResult Error() => View();
+    public IActionResult Error(int? ma) => View(ma);
 }

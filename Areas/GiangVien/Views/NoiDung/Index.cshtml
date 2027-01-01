@@ -16,7 +16,7 @@
 }
 
 <section class="ql-khoi ql-noi-dung-cay" aria-labelledby="cay">
-<div class="ql-khoi-dau"><h2 id="cay">@Model.Ten · chủ đề và bài</h2><p>Bấm "Soạn" để viết nội dung bài. Bài nháp chưa hiện cho học viên.</p></div>
+<div class="ql-khoi-dau"><h2 id="cay">@Model.Ten · chủ đề và bài</h2></div>
 <ul class="ql-cay">
 @foreach (var cd in Model.ChuDe.OrderBy(c => c.ThuTu))
 {

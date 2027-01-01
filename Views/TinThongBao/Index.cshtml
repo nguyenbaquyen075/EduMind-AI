@@ -9,11 +9,10 @@
 <main class="hv-main">
 <header class="td-trang"><div>
 <h1>Thông báo</h1>
-<p class="hv-mo-ta">Trả lời trong lớp, bài tập mới, khoá sắp hết hạn và bài sắp đến hạn nộp.</p>
 </div></header>
 <section class="hv-khoi">
 <div class="hv-khoi-dau"><h2>@(chuaDoc > 0 ? $"{chuaDoc} chưa đọc" : "Đã đọc hết")</h2>
-@if (chuaDoc > 0) { <form method="post" action="/ThongBao/DocHet"><button class="hv-nut phu nho">Đánh dấu đã đọc hết</button></form> }
+@if (chuaDoc > 0) { <form method="post" action="/ThongBao/DocHet" asp-antiforgery="true"><button class="hv-nut phu nho">Đánh dấu đã đọc hết</button></form> }
 </div>
 @if (Model.Tin.Count == 0)
 {
@@ -25,7 +24,7 @@ else
 @foreach (var t in Model.Tin)
 {
 <li class="@(t.DaDoc ? "tb-da-doc" : "")">
-<form method="post" action="/ThongBao/Mo/@t.Id"><button class="tb-tin"><span class="tb-cham" aria-hidden="true"></span>
+<form method="post" action="/ThongBao/Mo/@t.Id" asp-antiforgery="true"><button class="tb-tin"><span class="tb-cham" aria-hidden="true"></span>
 <span><span class="tb-tieu-de">@t.TieuDe</span><span class="tb-noi-dung">@t.NoiDung</span><span class="tb-gio">@DinhDang.GioNgay(t.NgayTao.ToLocalTime())</span></span></button></form>
 </li>
 }

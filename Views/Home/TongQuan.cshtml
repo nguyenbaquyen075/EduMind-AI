@@ -44,9 +44,9 @@
 }
 
 <div class="tq-so">
-<article><h2>Bài đã học</h2><strong class="so">@Model.ThongKe.BaiDaHoc</strong><small>Tuần này</small><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sach"/></svg></article>
-<article><h2>Câu hỏi đã làm</h2><strong class="so">@Model.ThongKe.CauDaLam</strong><small>Tuần này</small><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#cau-hoi"/></svg></article>
-<article><h2>Tỉ lệ đúng</h2><strong class="so">@(Model.ThongKe.TiLeDung)%</strong><small>Tuần này</small><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><span class="tq-vong" style="--pt:@Math.Clamp((int)Model.ThongKe.TiLeDung, 0, 100)" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></article>
+<article><h2>Bài học tuần này</h2><strong class="so">@Model.ThongKe.BaiDaHoc</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sach"/></svg></article>
+<article><h2>Câu đã làm tuần này</h2><strong class="so">@Model.ThongKe.CauDaLam</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#cau-hoi"/></svg></article>
+<article><h2>Tỉ lệ đúng tuần này</h2><strong class="so">@(Model.ThongKe.TiLeDung)%</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><span class="tq-vong" style="--pt:@Math.Clamp((int)Model.ThongKe.TiLeDung, 0, 100)" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></article>
 <article class="cam"><h2>Chuỗi ngày học</h2><strong class="so">@Model.ThongKe.ChuoiNgay ngày</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#lua"/></svg></article>
 </div>
 
@@ -128,7 +128,6 @@ else
 </section>
 <section class="hv-khoi">
 <div class="hv-khoi-dau"><h2>Cần ôn</h2><a asp-controller="Home" asp-action="OnTap" asp-route-khoa="">Ôn câu sai</a></div>
-<p class="hv-phu">Các bài bạn hay làm sai</p>
 <div class="tq-chip">
 @foreach (var cd in Model.ChuDeNenOn)
 {

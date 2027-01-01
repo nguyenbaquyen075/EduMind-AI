@@ -5,7 +5,7 @@
     var chung = coSo.Sum(k => k.CanNop) is var can and > 0 ? (int)Math.Round(coSo.Sum(k => k.DaNop) * 100.0 / can) : (int?)null;
 }
 <section class="ql-khoi bd-ht" aria-labelledby="bd-ht-tieu-de">
-<div class="ql-khoi-dau"><div><h2 id="bd-ht-tieu-de">Tỉ lệ hoàn thành bài tập</h2><span class="ql-phu">Bài đã nộp / bài cần nộp của học viên còn hạn</span></div>
+<div class="ql-khoi-dau"><div><h2 id="bd-ht-tieu-de">Tỉ lệ hoàn thành bài tập</h2></div>
 @if (chung is not null) { <p class="bd-ht-chung"><b>@chung%</b><span>chung</span></p> }</div>
 @if (Model.Count == 0)
 {
