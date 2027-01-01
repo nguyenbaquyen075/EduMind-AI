@@ -70,21 +70,10 @@
 @media(max-width:1180px){.tk-nut-dau .ql-nut{padding:0 12px}}
 @media(max-width:900px){
   .kh-shell,.hv-trang,.hv-tq{align-content:flex-start}
-  .tk-global-head{position:relative;flex:none;width:100%;height:auto;flex-wrap:wrap;gap:8px;padding:8px 12px}
-  .tk-dau{flex:auto;padding:0;border:0;background:none}
-  .tk-global-brand{min-height:44px;font-size:21px;gap:8px}
-  .tk-global-brand svg{width:36px}
+  .tk-global-brand{min-height:44px;font-size:20px;gap:8px}
+  .tk-global-brand svg{width:34px}
   .tk-thu-gon{display:none}
-  .tk-global-tools,.tk-nguoi{gap:6px}
-  .tk-global-search-wrap{order:3;flex:1 1 100%}
-  .tk-global-search{height:44px;font-size:16px}
-  .tk-nut-dau{order:4;flex:1 1 100%;gap:8px}.tk-nut-dau .ql-nut{flex:1;min-height:44px}
-  .hv-side,.ql-side{position:static;flex:none;width:100%;height:auto;padding:6px 12px 8px;border-right:0;border-bottom:1px solid #e3e6fc}
-  .hv-nhom,.ql-nhom,.hv-thanh{display:none}
-  :is(.hv-side,.ql-side) nav{display:flex;gap:4px;scrollbar-width:none}
-  .hv-side .hv-link,.ql-side .ql-link,:is(.hv-side,.ql-side) nav a.dang-mo{flex:none;min-height:44px;gap:8px}
-  .ql-chuyen{min-height:44px;margin-top:6px}
-  .hv-luot{display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:4px 12px}
+  .tk-nguoi{gap:4px}
 }
 @media(max-width:540px){.tk-ten{display:none}}
 body:has(.tk-global-head){margin:0}

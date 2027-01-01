@@ -6,6 +6,14 @@
   const hocVien = side.classList.contains('hv-side');
   const key = hocVien ? 'sudia.hv.menu' : 'sudia.ql.menu';
   const desktop = matchMedia('(min-width:901px)');
+  // Điện thoại: menu trái thành bảng trượt (popover), nút đổi màu dời vào trong
+  const caps = document.querySelector('.nb-caps'), tools = document.querySelector('.tk-global-tools');
+  function khung() {
+    if (desktop.matches) { side.removeAttribute('popover'); tools.prepend(caps); }
+    else { side.popover = 'auto'; side.append(caps); }
+  }
+  desktop.addEventListener('change', khung);
+  khung();
   let state = {};
   try { state = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
   state.hidden ??= !!state.compact;
@@ -20,11 +28,6 @@
     button.title = state.hidden ? 'Mở menu' : 'Thu gọn';
     button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-expanded', String(!state.hidden));
-    const active = side.querySelector('[aria-current=page]');
-    if (!desktop.matches && active) {
-      const nav = active.parentElement;
-      nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - active.offsetWidth) / 2;
-    }
   }
   function luu() {
     apply();
@@ -56,7 +59,7 @@
   input.addEventListener('input', () => {
     const q = norm(input.value), seen = new Set(), hits = [];
     if (q) for (const link of document.querySelectorAll('a[href]')) {
-      if (host.contains(link)) continue;
+      if (host.contains(link) || link.closest('.thanh-day')) continue;
       const text = link.textContent.trim().replace(/\s+/g, ' '), name = norm(text);
       if (!text || seen.has(text + link.href)) continue;
       seen.add(text + link.href);

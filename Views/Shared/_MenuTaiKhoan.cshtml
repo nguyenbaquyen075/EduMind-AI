@@ -7,7 +7,7 @@
     var nd = await Users.GetUserAsync(User);
 }
 <partial name="_ThanhTaiKhoan" model='@( (nd?.HoTen, nd?.Email, "Học viên", Url.Action("Index", "Home")!) )' />
-<aside class="hv-side" aria-label="Khu học viên">
+<aside id="menu-chinh" class="hv-side" aria-label="Khu học viên">
 <nav class="hv-nav" aria-label="Menu tài khoản">
 <button type="button" class="hv-nhom" aria-expanded="true"><span>Học tập</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M3 6l5 5 5-5"/></svg></button>
 <a asp-controller="Home" asp-action="TongQuan" aria-current="@Hien("TongQuan")" class="@Kieu("TongQuan")">
@@ -46,5 +46,10 @@
 <div class="hv-thanh" role="progressbar" aria-label="Lượt hỏi AI đã dùng" aria-valuemin="0" aria-valuemax="@Model.LuotHoiToiDa" aria-valuenow="@Model.LuotHoiDaDung"><span style="width: @(Model.LuotHoiPhanTram)%"></span></div>
 </div>
 </aside>
+<partial name="_ThanhDay" model='@(new (string, string, string, bool, int)[] {
+    ("Tổng quan", "/Home/TongQuan", "tong-quan", Model.MucDangMo == "TongQuan", 0),
+    ("Khoá học", "/Home/KhoaHoc", "sach", Model.MucDangMo == "KhoaHoc", 0),
+    ("Luyện đề", "/Home/LuyenDe", "but", Model.MucDangMo == "LuyenDe", 0),
+    ("Hỏi AI", "/Home/HoiAi", "hoi", Model.MucDangMo == "HoiAi", 0) })' />
 <script src="~/js/chuong-thong-bao.js" asp-append-version="true" defer></script>
 <partial name="_DieuKhienMenu" />
