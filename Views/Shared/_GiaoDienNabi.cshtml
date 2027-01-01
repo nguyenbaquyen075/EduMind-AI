@@ -1,0 +1,7 @@
+@* Màu và nền (sáng/tối) người dùng đã chọn + nabi.css. Đặt sau mọi CSS khác *@
+<script>
+// Chạy trước khi vẽ trang để không nháy màu
+(() => { let m = {}; try { m = JSON.parse(localStorage.getItem('sudia.mau')) || {}; } catch {}
+document.documentElement.dataset.accent = m.mau || 'ocean'; document.documentElement.dataset.theme = m.nen || 'light'; })();
+</script>
+<link rel="stylesheet" href="~/css/nabi.css" asp-append-version="true">

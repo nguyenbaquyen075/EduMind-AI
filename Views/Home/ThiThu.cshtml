@@ -16,8 +16,9 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Thi thử</h1>
-<p class="hv-mo-ta">Đề có tính giờ, làm như thi thật. Làm lại bao nhiêu lần cũng được.</p>
+</div></header>
 @if (Model.Khoa.Count(k => k.DeThi.Count > 0) > 1)
 {
 <nav class="hv-loc" aria-label="Lọc theo khoá">
@@ -27,10 +28,10 @@
 }
 
 <div class="hv-so">
-<div><p>Số đề</p><b>@tatCaDe.Count</b></div>
-<div><p>Đã làm</p><b>@tatCaDe.Count(d => d.Dung is not null || d.KetQua is not null)<small>/@tatCaDe.Count</small></b></div>
-<div><p>Điểm trung bình</p><b>@(coDiem.Count == 0 ? "—" : D(Math.Round(coDiem.Average(l => l.Diem10), 1)))<small>/10</small></b></div>
-<div><p>Điểm cao nhất</p><b>@(coDiem.Count == 0 ? "—" : D(coDiem.Max(l => l.Diem10)))<small>/10</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bai"/></svg><p>Số đề</p><b>@tatCaDe.Count</b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#xong"/></svg><p>Đã làm</p><b>@tatCaDe.Count(d => d.Dung is not null || d.KetQua is not null)<small>/@tatCaDe.Count</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sao"/></svg><p>Điểm trung bình</p><b>@(coDiem.Count == 0 ? "—" : D(Math.Round(coDiem.Average(l => l.Diem10), 1)))<small>/10</small></b></div>
+<div><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#cup"/></svg><p>Điểm cao nhất</p><b>@(coDiem.Count == 0 ? "—" : D(coDiem.Max(l => l.Diem10)))<small>/10</small></b></div>
 </div>
 
 @if (tatCaDe.Count == 0)

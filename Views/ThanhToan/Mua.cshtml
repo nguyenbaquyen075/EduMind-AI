@@ -15,7 +15,9 @@
 <main class="hv-main tt">
 <partial name="_Buoc" model="2" />
 <nav class="tt-vun" aria-label="Điều hướng"><a asp-action="Goi">Gói học</a><span aria-hidden="true">›</span><span>Thanh toán</span></nav>
+<header class="td-trang"><div>
 <h1>Xác nhận và thanh toán</h1>
+</div></header>
 @if (TempData["LoiThanhToan"] is string loi) { <p class="tt-thong-bao loi" role="alert">@loi</p> }
 
 <form method="post" asp-action="Mua" asp-route-id="@goi.Id" class="tt-hai-cot" id="formMua">

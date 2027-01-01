@@ -39,17 +39,17 @@ else { <b>@chon.Ten</b> }
 </form>
 
 <div class="ql-so-lieu so nt-so-lieu">
-<div class="ql-the"><p>Học viên còn hạn</p><b>@conHan.Count<span class="nt-tren">/@tatCa.Count</span></b><small>đã ghi danh khoá này</small></div>
-<div class="ql-the"><p>Tiến độ trung bình</p><b>@(tienDoTb is int td ? td + "%" : "—")</b><small>bài đã học / bài đã xuất bản</small></div>
-<div class="ql-the"><p>Điểm bài tập trung bình</p><b>@Diem(diemTb)<span class="nt-tren">/10</span></b><small>@coDiem.Count học viên có điểm</small></div>
-<div class="ql-the"><p>Cần chú ý</p><b>@canChu</b><small>không hoạt động 7 ngày</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#hoc-vien"/></svg><p>Học viên còn hạn</p><b>@conHan.Count<span class="nt-tren">/@tatCa.Count</span></b></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bieu-do"/></svg><p>Tiến độ trung bình</p><b>@(tienDoTb is int td ? td + "%" : "—")</b></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sao"/></svg><p>Điểm bài tập trung bình</p><b>@Diem(diemTb)<span class="nt-tren">/10</span></b><small>@coDiem.Count học viên có điểm</small></div>
+<div class="ql-the"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#canh-bao"/></svg><p>Cần chú ý</p><b>@canChu</b><small>không hoạt động 7 ngày</small></div>
 </div>
 
 @{ var haySai = (List<SuDia.Web.Services.BaiLopHaySai>)ViewBag.BaiHaySai; }
 @if (haySai.Count > 0)
 {
 <section class="ql-khoi">
-<div class="ql-khoi-dau"><h2>Bài cả lớp hay sai</h2><p>Gộp mọi câu học viên đã làm trong 120 ngày gần đây (cần từ 10 câu mỗi bài). Nên giảng lại hoặc giao thêm bài ở các bài này.</p></div>
+<div class="ql-khoi-dau"><h2>Bài cả lớp hay sai</h2><p>120 ngày gần đây</p></div>
 <div class="lh-bang"><table class="ql-bang">
 <thead><tr><th>Bài</th><th class="so">Số học viên</th><th class="so">Số câu đã làm</th><th class="so">Tỉ lệ đúng</th></tr></thead>
 <tbody>
@@ -95,6 +95,6 @@ else
 </tr>
 }
 </tbody></table></div>
-<p class="lh-chu-thich">Điểm thang 10. Bài có tự luận chỉ tính điểm khi đã chấm.</p>
+
 }
 </section>

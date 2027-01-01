@@ -12,5 +12,5 @@
 .gb-thieu{border-color:#F3B4B4!important;box-shadow:0 0 0 2px #FDE8E8}
 
 /* AI gợi ý chấm tự luận */
-.gb-ai:empty{display:none}.gb-ai-kq{margin-top:10px;padding:10px 14px;border:1px dashed #0E7C66;border-radius:10px;background:#F0FDF9;font-size:13.5px;line-height:1.55}
+.gb-ai:empty{display:none}.gb-ai-kq{margin-top:10px;padding:10px 14px;border:1px dashed #4F46E5;border-radius:10px;background:#F5F3FF;font-size:13.5px;line-height:1.55}
 .gb-ai-kq p{margin:0 0 6px}.gb-ai-tong{margin-left:8px}

@@ -18,7 +18,6 @@
 <div class="ql-the-khoa-anh">@if (!string.IsNullOrEmpty(k.Anh)) { <img src="@k.Anh" alt="" loading="lazy"> }</div>
 <div class="ql-the-khoa-than">
 <h2><a href="/GiangVien/NoiDung?khoa=@k.Id">@k.Ten</a>@if (!k.HienThi) { <span class="ql-chip vang" title="Admin đang ẩn khoá với học viên chưa ghi danh">Đang ẩn</span> }</h2>
-@if (!string.IsNullOrWhiteSpace(k.MoTa)) { <p class="ql-the-khoa-mota">@k.MoTa</p> }
 <div class="ql-the-khoa-tien-do">
 <div class="ql-the-khoa-tien-do-chu"><span>Đã xuất bản</span><b>@k.SoBaiXuatBan/@tong bài</b></div>
 <div class="ql-the-khoa-thanh" role="progressbar" aria-label="Bài đã xuất bản khoá @k.Ten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@phanTram"><span style="width: @(phanTram)%"></span></div>

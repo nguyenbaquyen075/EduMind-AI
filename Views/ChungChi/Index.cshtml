@@ -8,8 +8,10 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Chứng chỉ</h1>
-<p class="hv-mo-ta">Học hết mọi bài của một khoá để nhận chứng chỉ hoàn thành. Chứng chỉ có mã để người khác kiểm tra.</p>
+<p class="hv-mo-ta">Học hết mọi bài của khoá để nhận chứng chỉ.</p>
+</div></header>
 <partial name="_ThongBao" />
 @if (Model.Khoa.Count == 0)
 {
@@ -34,7 +36,7 @@ else { <span class="dy-tile">@k.PhanTram%</span> }</div>
 }
 else if (k.DuDieuKien)
 {
-<form method="post" action="/ChungChi/Nhan"><input type="hidden" name="khoaId" value="@k.KhoaId"><button class="hv-nut">Nhận chứng chỉ</button></form>
+<form method="post" action="/ChungChi/Nhan" asp-antiforgery="true"><input type="hidden" name="khoaId" value="@k.KhoaId"><button class="hv-nut">Nhận chứng chỉ</button></form>
 }
 else
 {

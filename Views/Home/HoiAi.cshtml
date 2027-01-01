@@ -8,7 +8,7 @@
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="ai-main" id="aiChat">
 <header class="ai-header">
-<div><h1>Hỏi AI</h1><p>Hỏi đáp Lịch sử, Địa lí</p></div>
+<div><h1>Hỏi AI</h1></div>
 <div class="ai-actions"><label for="aiKhoa" class="ai-sr">Môn học</label><select id="aiKhoa"><option value="">Tất cả môn học</option>
 @foreach (var k in Model.Khoa) { <option value="@k.Id" selected="@(Model.KhoaId == k.Id)">@k.Ten</option> }
 </select><button type="button" id="aiMoi">＋ Đoạn chat mới</button></div>
@@ -20,7 +20,6 @@
 <div class="ai-scroll" id="aiScroll">
 <section class="ai-welcome" id="aiWelcome">
 <h2>Bạn muốn hỏi gì?</h2>
-<p>Gõ câu hỏi hoặc chọn một câu gợi ý.</p>
 <div class="ai-suggestions" id="aiGoiY">
 <button type="button" data-mon="lich-su-12">Chiến dịch Điện Biên Phủ diễn ra khi nào?</button>
 <button type="button" data-mon="lich-su-12">Cách mạng tháng Tám thành công năm nào?</button>
@@ -37,7 +36,7 @@
 <textarea id="aiCauHoi" name="cauHoi" rows="2" placeholder="Nhập câu hỏi của bạn về Sử, Địa…" aria-describedby="aiHuongDan" required>@Model.CauHoiBanDau</textarea>
 <div class="ai-composer-footer"><button type="submit" id="aiGui" aria-label="Gửi câu hỏi" disabled>Gửi <span aria-hidden="true">↑</span></button></div>
 </form>
-<p id="aiHuongDan" class="ai-note">Enter để gửi, Shift + Enter để xuống dòng. Câu trả lời có thể chưa chính xác, nên đối chiếu lại với bài học.</p>
+<p id="aiHuongDan" class="ai-note">AI có thể trả lời sai, nên đối chiếu lại với bài học.</p>
 </div>
 </main></div>
 @section Scripts { <script src="~/js/hoi-ai.js" asp-append-version="true"></script> }

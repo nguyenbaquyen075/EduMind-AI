@@ -6,6 +6,8 @@
     var buoi = (List<BuoiHocSapToi>)ViewBag.BuoiSapToi;
     var sapHet = (List<KhoaSapHetHan>)ViewBag.SapHetHan;
     var now = DateTime.UtcNow;
+    var homNay = SuDia.Web.Services.AdminThongKeService.HomNay;
+    var thu = homNay.ToString("dddd", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"));
     string HanNop(DateTime? h)
     {
         if (h is null) return "Không hạn";
@@ -23,51 +25,42 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap">
 <link rel="stylesheet" href="~/css/tong-quan.css" asp-append-version="true">
 <link rel="stylesheet" href="~/css/hoc-vien.css" asp-append-version="true">
+<link rel="stylesheet" href="~/css/bang-tong-quan.css" asp-append-version="true">
 }
 
-<div class="hv-tq" style="min-height: 100vh; background: #F4F6F8; color: #0F1B2D; font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size: 16px; line-height: 1.6; display: flex; flex-wrap: wrap">
+<div class="hv-tq" style="min-height: 100vh; background: #EEF0FD; color: #0F1B2D; font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size: 16px; line-height: 1.6; display: flex; flex-wrap: wrap">
 
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 
-<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px">
-<div>
-<p style="margin: 0; font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size: 13px; color: #52606D">@DinhDang.NgayDauTrang(Model.NgayHomNay)</p>
-<h1 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.3px">Chào @Model.TenHocSinh</h1>
-</div>
-</div>
+<main>
+<header class="tq-bang">
+<h1>Chào @Model.TenHocSinh</h1>
+<p><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18"/></svg><time datetime="@homNay.ToString("yyyy-MM-dd")">@(char.ToUpper(thu[0]) + thu[1..]), @homNay.ToString("dd/MM/yyyy")</time></p>
+</header>
 
 @foreach (var k in sapHet)
 {
 <div class="hv-bao" role="status"><p>Khoá @k.Ten hết hạn học ngày @k.HanDen.ToLocalTime().ToString("dd/MM/yyyy") (còn @Math.Max(1, (int)Math.Ceiling((k.HanDen - now).TotalDays)) ngày).</p><a asp-controller="Home" asp-action="Index" asp-fragment="goi" class="hv-nut">Gia hạn</a></div>
 }
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px">
-<div style="flex: 2 1 460px; min-width: 0; background-color: #0B1A2B; background-image: linear-gradient(rgba(94,234,212,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(94,234,212,0.06) 1px, transparent 1px); background-size: 32px 32px; color: #E6EDF3; border-radius: 18px; padding: 28px">
-<p style="margin: 0 0 6px; font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size: 12px; color: #5EEAD4">TIẾP TỤC HỌC · @Model.TiepTuc.Mon.ToUpper()</p>
-<h2 style="margin: 0 0 4px; font-size: 24px; font-weight: 600; color: #FFFFFF">@Model.TiepTuc.Bai</h2>
-<p style="margin: 0 0 20px; color: #A9B8C8">@(string.IsNullOrEmpty(Model.TiepTuc.Muc) ? "\u00A0" : Model.TiepTuc.Muc)</p>
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px">
-<div style="flex: 1 1 auto; height: 8px; border-radius: 99px; background: #23405C"><div style="width: @(Model.TiepTuc.TienDoPhanTram)%; height: 8px; border-radius: 99px; background: #5EEAD4"></div></div>
-<span style="font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size: 13px; color: #C7D3DF">@(Model.TiepTuc.TienDoPhanTram)%</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a asp-controller="Home" asp-action="BaiHoc" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: #5EEAD4; color: #0B1A2B; text-decoration: none; font-weight: 600">Học tiếp</a>
-<a asp-controller="Home" asp-action="LamCauHoi" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #2E4A66; color: #E6EDF3; text-decoration: none; font-weight: 600">Làm câu hỏi bài này</a>
-</div>
+
+<div class="tq-so">
+<article><h2>Bài học tuần này</h2><strong class="so">@Model.ThongKe.BaiDaHoc</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#sach"/></svg></article>
+<article><h2>Câu đã làm tuần này</h2><strong class="so">@Model.ThongKe.CauDaLam</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#cau-hoi"/></svg></article>
+<article><h2>Tỉ lệ đúng tuần này</h2><strong class="so">@(Model.ThongKe.TiLeDung)%</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bia"/></svg><span class="tq-vong" style="--pt:@Math.Clamp((int)Model.ThongKe.TiLeDung, 0, 100)" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></article>
+<article class="cam"><h2>Chuỗi ngày học</h2><strong class="so">@Model.ThongKe.ChuoiNgay ngày</strong><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#lua"/></svg></article>
 </div>
 
-<div style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E6EB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-weight: 600">Tuần này</p>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #52606D">Bài đã học</span><span style="font-size: 22px; font-weight: 600">@Model.ThongKe.BaiDaHoc</span></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #52606D">Câu hỏi đã làm</span><span style="font-size: 22px; font-weight: 600">@Model.ThongKe.CauDaLam</span></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #52606D">Tỉ lệ đúng</span><span style="font-size: 22px; font-weight: 600; color: #0E7C66">@(Model.ThongKe.TiLeDung)%</span></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #52606D">Chuỗi ngày học</span><span style="font-size: 22px; font-weight: 600">@Model.ThongKe.ChuoiNgay ngày</span></div>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px">
-<section class="hv-khoi" style="flex: 3 1 420px; margin: 0">
-<div class="hv-khoi-dau"><h2>Bài tập cần làm</h2><a asp-controller="Home" asp-action="Diem" style="font-size: 14px; font-weight: 600; text-decoration: none">Xem điểm</a></div>
+<div class="tq-cot">
+<section class="tq-hoc">
+<img src="~/images/khung/sach-mo.webp" alt="" width="280" height="150">
+<p class="nhan">TIẾP TỤC HỌC · @Model.TiepTuc.Mon.ToUpper()</p>
+<h2>@Model.TiepTuc.Bai</h2>
+<p>@(string.IsNullOrEmpty(Model.TiepTuc.Muc) ? "\u00A0" : Model.TiepTuc.Muc)</p>
+<div class="tien"><span><i style="width:@(Model.TiepTuc.TienDoPhanTram)%"></i></span>@(Model.TiepTuc.TienDoPhanTram)%</div>
+<div class="nut"><a asp-controller="Home" asp-action="BaiHoc">Học tiếp</a><a asp-controller="Home" asp-action="LamCauHoi">Làm câu hỏi bài này</a></div>
+</section>
+<section class="hv-khoi">
+<div class="hv-khoi-dau"><h2>Bài tập cần làm</h2><a asp-controller="Home" asp-action="Diem">Xem điểm</a></div>
 @if (viec.Count == 0)
 {
 <p class="hv-trong">Không có bài tập nào cần làm.</p>
@@ -86,11 +79,28 @@ else
 </ul>
 }
 </section>
-<section class="hv-khoi" style="flex: 2 1 300px; margin: 0">
+</div>
+
+<div class="tq-cot">
+<section class="hv-khoi">
+<div class="hv-khoi-dau"><h2>Khoá của tôi</h2><a asp-controller="Home" asp-action="KhoaHoc">Xem tất cả</a></div>
+@foreach (var k in Model.KhoaCuaToi)
+{
+    if (k.DaMo)
+    {
+<a asp-controller="Home" asp-action="KhoaHoc" asp-route-id="@k.Id" class="tq-khoa"><span class="ky">@k.KyHieu</span><span class="ten"><b>@k.Ten</b><span class="thanh"><i style="width:@(k.TienDoPhanTram)%"></i></span><small>@k.BaiDaHoc/@k.TongBai bài · @(k.HanDen is null ? "không giới hạn" : "hạn đến " + DinhDang.Ngay(k.HanDen))</small></span></a>
+    }
+    else
+    {
+<div class="tq-khoa khoa"><span class="ky">@k.KyHieu</span><a asp-controller="Home" asp-action="KhoaHoc" asp-route-id="@k.Id" class="ten"><b>@k.Ten</b><small>Chưa mở khoá · học thử bài 1</small></a><a asp-controller="Home" asp-action="Index" asp-fragment="goi">Mở khoá</a></div>
+    }
+}
+</section>
+<section class="hv-khoi">
 <div class="hv-khoi-dau"><h2>Buổi học sắp tới</h2></div>
 @if (buoi.Count == 0)
 {
-<p class="hv-trong">Chưa có lịch học.</p>
+<p class="hv-trong sach">Chưa có lịch học.</p>
 }
 else
 {
@@ -106,66 +116,28 @@ else
 </section>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E6EB; border-radius: 18px; padding: 24px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px">
-<h2 style="margin: 0; font-size: 18px">Khoá của tôi</h2>
-<a asp-controller="Home" asp-action="KhoaHoc" style="font-size: 14px; font-weight: 600; text-decoration: none">Xem tất cả</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px">
-@foreach (var k in Model.KhoaCuaToi)
+<div class="tq-cot">
+<section class="hv-khoi">
+<div class="hv-khoi-dau"><h2>Kết quả gần đây</h2><a asp-controller="Home" asp-action="Diem">Tất cả điểm</a></div>
+<ul class="hv-ds">
+@foreach (var kq in Model.KetQuaGanDay)
 {
-    if (k.DaMo)
-    {
-<a asp-controller="Home" asp-action="KhoaHoc" asp-route-id="@k.Id" style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; border: 1px solid #E1E6EB; text-decoration: none; color: #0F1B2D">
-<span style="width: 44px; height: 44px; border-radius: 11px; background: #E0F4EF; color: #0E7C66; font-weight: 600; display: flex; align-items: center; justify-content: center">@k.KyHieu</span>
-<span style="flex: 1 1 auto; min-width: 0">
-<span style="display: block; font-weight: 600">@k.Ten</span>
-<span style="display: block; height: 6px; border-radius: 99px; background: #E6EBEF; margin: 6px 0 4px"><span style="display: block; width: @(k.TienDoPhanTram)%; height: 6px; border-radius: 99px; background: #0E7C66"></span></span>
-<span style="display: block; font-size: 13px; color: #52606D">@k.BaiDaHoc/@k.TongBai bài · @(k.HanDen is null ? "không giới hạn" : "hạn đến " + DinhDang.Ngay(k.HanDen))</span>
-</span>
-</a>
-    }
-    else
-    {
-<div style="display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 12px; border: 1px dashed #C5CED6; color: #52606D">
-<span style="width: 44px; height: 44px; border-radius: 11px; background: #F4F6F8; font-weight: 600; display: flex; align-items: center; justify-content: center">@k.KyHieu</span>
-<a asp-controller="Home" asp-action="KhoaHoc" asp-route-id="@k.Id" style="flex: 1 1 auto; text-decoration: none; color: inherit"><span style="display: block; font-weight: 600; color: #0F1B2D">@k.Ten</span><span style="font-size: 13px">Chưa mở khoá · học thử bài 1</span></a>
-<a asp-controller="Home" asp-action="Index" asp-fragment="goi" style="flex: none; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none">Mở khoá</a>
-</div>
-    }
+<li><span class="ten"><b>@kq.Ten</b><small>@kq.ThoiGian</small></span><span class="hv-chip @(kq.Tot ? "xanh" : "vang")">@kq.Diem/@kq.Tong</span></li>
 }
-</div>
+</ul>
 </section>
-
-<section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E6EB; border-radius: 18px; padding: 24px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px"><h2 style="margin: 0; font-size: 18px">Kết quả gần đây</h2><a asp-controller="Home" asp-action="Diem" style="font-size: 14px; font-weight: 600; text-decoration: none">Tất cả điểm</a></div>
-<div style="display: flex; flex-direction: column">
-@for (var i = 0; i < Model.KetQuaGanDay.Count; i++)
-{
-    var kq = Model.KetQuaGanDay[i];
-    var vien = i < Model.KetQuaGanDay.Count - 1 ? " border-bottom: 1px solid #EEF1F4;" : "";
-    var mau = kq.Tot ? "#0E7C66" : "#A15C07";
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0;@vien"><span><span style="display: block; font-weight: 600">@kq.Ten</span><span style="font-size: 13px; color: #52606D">@kq.ThoiGian</span></span><span style="font-family: 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-weight: 600; color: @mau">@kq.Diem/@kq.Tong</span></div>
-}
-</div>
-</section>
-
-<section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E6EB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column">
-<h2 style="margin: 0 0 6px; font-size: 18px">Cần ôn</h2>
-<p style="margin: 0 0 14px; font-size: 14px; color: #52606D">Các bài bạn hay làm sai · <a asp-controller="Home" asp-action="OnTap" asp-route-khoa="" style="font-weight: 600; text-decoration: none">Ôn câu sai</a></p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<section class="hv-khoi">
+<div class="hv-khoi-dau"><h2>Cần ôn</h2><a asp-controller="Home" asp-action="OnTap" asp-route-khoa="">Ôn câu sai</a></div>
+<div class="tq-chip">
 @foreach (var cd in Model.ChuDeNenOn)
 {
-<span style="padding: 6px 12px; border-radius: 99px; background: #FDF0DC; color: #7A4505; font-size: 14px; font-weight: 600">@cd</span>
+<span>@cd</span>
 }
 </div>
-<form asp-controller="Home" asp-action="HoiAi" method="get" style="margin-top: auto; display: flex; gap: 8px">
-<label for="quickask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Hỏi nhanh AI</label>
-<input id="quickask" name="hoi" type="text" placeholder="Hỏi nhanh AI…" style="flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #C5CED6; font: inherit; color: #0F1B2D">
-<button type="submit" aria-label="Gửi câu hỏi" style="width: 46px; height: 46px; border: none; border-radius: 12px; background: #0E7C66; display: flex; align-items: center; justify-content: center; cursor: pointer">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>
-</button>
+<form asp-controller="Home" asp-action="HoiAi" method="get" class="tq-hoi">
+<label for="quickask" class="hv-an">Hỏi nhanh AI</label>
+<input id="quickask" name="hoi" type="text" placeholder="Hỏi nhanh AI…">
+<button type="submit" aria-label="Gửi câu hỏi"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
 </form>
 </section>
 </div>

@@ -12,6 +12,10 @@ public class AdminThongKeService(AppDbContext db)
     public static DateTime NgayVietNam(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), MuiGio).Date;
     public static DateTime DauNgayUtc(DateTime ngay) => TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(ngay.Date, DateTimeKind.Unspecified), MuiGio);
 
+    // Số đếm trên menu quản trị, cùng định nghĩa với thẻ ở trang Tổng quan
+    public async Task<(int TuLuan, int Don)> ViecChoAsync() =>
+        (await db.BaiNopGiao.CountAsync(n => n.DiemTuLuan == null), await db.DonHang.CountAsync(d => d.TrangThai == TrangThaiDon.ChoThanhToan));
+
     public Task<List<AdminKhoaRow>> KhoaAsync(string? khoa = null)
     {
         var now = DateTime.UtcNow;
@@ -43,7 +47,7 @@ public class AdminThongKeService(AppDbContext db)
         {
             Tu = tu, Den = den, KhoaId = khoa, DsKhoa = await db.Khoa.AsNoTracking().OrderBy(k => k.ThuTu).ToListAsync(),
             Khoa = await KhoaAsync(khoa), Ngay = ngay, SoBaiTuLuanChoCham = nop.Count(b => b.DiemTuLuan == null),
-            SoLieu = [new("Học viên hoạt động", luyen.Select(b => b.NguoiDungId).Concat(nop.Select(b => b.NguoiDungId)).Distinct().Count().ToString(), "Có nộp bài trong thời gian chọn"),
+            SoLieu = [new("Học viên hoạt động", luyen.Select(b => b.NguoiDungId).Concat(nop.Select(b => b.NguoiDungId)).Distinct().Count().ToString()),
                 new("Lượt luyện tập", luyen.Count.ToString(), "Bài luyện tập và đề thi thử"),
                 new("Bài tập đã nộp", nop.Count.ToString(), $"{nop.Count(b => b.DiemTuLuan == null)} chờ chấm tự luận"),
                 new("Tỉ lệ câu đúng", soCau == 0 ? "—" : $"{Math.Round(soDung * 100d / soCau)}%", $"{soDung:N0}/{soCau:N0} câu luyện tập")],

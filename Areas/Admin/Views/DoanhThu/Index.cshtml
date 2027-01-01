@@ -14,13 +14,13 @@
 }
 <form method="get" class="ad-filters"><div class="ql-truong"><label for="tu">Từ ngày</label><input type="date" id="tu" name="tu" value="@Model.Tu.ToString("yyyy-MM-dd")"></div><div class="ql-truong"><label for="den">Đến ngày</label><input type="date" id="den" name="den" value="@Model.Den.ToString("yyyy-MM-dd")"></div><button class="ql-nut phu">Xem</button></form>
 <div class="ad-stats">
-<article class="ad-stat"><p>Doanh thu trong kỳ</p><strong class="so">@Tien(Model.DoanhThuKy)</strong><small>@Model.Tu.ToString("dd/MM") – @Model.Den.ToString("dd/MM/yyyy")</small></article>
-<article class="ad-stat"><p>Đơn đã thanh toán</p><strong class="so">@Model.SoDonKy</strong><small>Trong kỳ</small></article>
-<article class="ad-stat"><p>Giá trị trung bình đơn</p><strong class="so">@(Model.SoDonKy == 0 ? "—" : Tien(Model.DoanhThuKy / Model.SoDonKy))</strong><small>Trong kỳ</small></article>
-<article class="ad-stat"><p>Tổng doanh thu</p><strong class="so">@Tien(Model.TongTuTruoc)</strong><small>@Model.DonCho đơn đang chờ thanh toán</small></article>
+<article class="ad-stat"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#vi"/></svg><p>Doanh thu trong kỳ</p><strong class="so">@Tien(Model.DoanhThuKy)</strong></article>
+<article class="ad-stat"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bien-lai"/></svg><p>Đơn đã thanh toán</p><strong class="so">@Model.SoDonKy</strong></article>
+<article class="ad-stat"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#dong-xu"/></svg><p>Giá trị trung bình đơn</p><strong class="so">@(Model.SoDonKy == 0 ? "—" : Tien(Model.DoanhThuKy / Model.SoDonKy))</strong></article>
+<article class="ad-stat"><svg aria-hidden="true" class="bt"><use href="/images/bieu-tuong.svg#bieu-do"/></svg><p>Tổng doanh thu</p><strong class="so">@Tien(Model.TongTuTruoc)</strong><small>@Model.DonCho đơn đang chờ thanh toán</small></article>
 </div>
 <div class="ad-grid dt-grid">
-<section class="ql-khoi"><div class="ql-khoi-dau"><h2>Doanh thu theo ngày</h2><span>Ngày thanh toán, giờ Việt Nam</span></div>
+<section class="ql-khoi"><div class="ql-khoi-dau"><h2>Doanh thu theo ngày</h2></div>
 <div class="dt-cot" role="list" aria-label="Doanh thu theo ngày">
 @foreach (var n in Model.Ngay)
 {
@@ -30,7 +30,7 @@
 </div>
 <div class="dt-truc"><span>@Model.Tu.ToString("dd/MM")</span><span>Cao nhất @Gon(maxNgay == 1 ? 0 : maxNgay)</span><span>@Model.Den.ToString("dd/MM")</span></div>
 </section>
-<section class="ql-khoi"><div class="ql-khoi-dau"><h2>Theo gói</h2><span>Trong kỳ</span></div>
+<section class="ql-khoi"><div class="ql-khoi-dau"><h2>Theo gói</h2></div>
 @if (Model.TheoGoi.Count == 0) { <p class="ql-trong">Chưa có đơn thanh toán trong kỳ.</p> }
 else {
 <ul class="bd-ht-ds dt-goi">

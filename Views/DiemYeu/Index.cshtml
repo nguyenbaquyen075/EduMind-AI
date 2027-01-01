@@ -14,8 +14,10 @@
 <div class="hv-trang">
 <partial name="_MenuTaiKhoan" model="Model.Menu" />
 <main class="hv-main">
+<header class="td-trang"><div>
 <h1>Điểm yếu của tôi</h1>
-<p class="hv-mo-ta">Tính từ các câu bạn đã làm trong 120 ngày gần đây. Cần ít nhất @PhanTichDiemYeuService.SoCauToiThieu câu mỗi bài mới đánh giá được.</p>
+<p class="hv-mo-ta">Tính trong 120 ngày, bài đã làm từ @PhanTichDiemYeuService.SoCauToiThieu câu.</p>
+</div></header>
 @Html.AntiForgeryToken()
 
 @if (!coDuLieu)
@@ -25,7 +27,7 @@
 else
 {
 <section class="hv-khoi">
-<div class="hv-khoi-dau"><h2>Tỉ lệ làm đúng theo bài</h2><span>Từ bài yếu nhất</span></div>
+<div class="hv-khoi-dau"><h2>Tỉ lệ làm đúng theo bài</h2></div>
 @if (bd is null) { <p class="bd-trong">Chưa bài nào đủ @PhanTichDiemYeuService.SoCauToiThieu câu để đánh giá. Làm thêm vài câu nhé.</p> }
 else { <partial name="_BieuDoCot" model="bd" /> }
 </section>
